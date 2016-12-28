@@ -6,7 +6,7 @@ Para instalar e executar, siga os seguintes passos:
         ```
 2. Entre no repositório  
         ```
-        $ cd libraryfree
+        $ cd LibraryFree
         ```
 3. Instale o virtualenv  
         ```

@@ -1,8 +1,23 @@
-*P.S.:*  
-1. When an object or array is returned, always return it even if it’s empty, to keep the pattern.  
-2. In cases where you are using authentication, always use email and password, or token.
+# Índice
 
-# Definitions
+* [RF0: User authentication](#rf0-user-authentication)  
+* [RF1: Register/View User](#rf1-register-view-user)  
+* [RF2: Modify User](#rf2-modify-user)
+* [RF3: Register/View Books](#rf3-register-view-books)
+* [RF4: Update/read books](#rf4-update-read-books)
+* [RF5: Create/read organizations](#rf5-create-read-organizations)
+* [RF6: Update/read organization](#rf4-update-read-organization)
+* [RF7: Verify book’s availability](#rf7-verify-book-s-availability)
+* [RF8: Request a book loan](#rf8-request-a-book-loan)
+* [RF9: Respond to a request](#rf9-respond-to-a-request)
+* [RF10: Book’s return](#rf10-book-s-return)
+* [RF11: Request change of return date](#rf11-request-change-of-return-date)
+* [RF12: Respond to change of return date](#rf12-respond-to-change-of-return-date)
+* [RF13: Create user’s feedbacks](#rf13-create-user-s-feedbacks)
+* [RF14: Read/Delete user’s feedbacks](#rf14-read-delete-user-s-feedbacks)
+* [RF15: Create/read user’s wishlist](#rf15-create-read-user-s-wishlist)
+
+# Definições
 
 **ReturnUser**:  
 {  
@@ -78,7 +93,7 @@ All responses *MUST* follow the same pattern:
 
 # PATH Description
 
-**RF0**: User authentication
+### RF0: User authentication
 
 * **PATH**: /api/v1/tokens  
 * **GET**:  
@@ -96,7 +111,7 @@ All responses *MUST* follow the same pattern:
     * **401**: *User not authenticated*  
     * **500**: *Unexpected error*
 
-**RF1**: Register/View User
+### RF1: Register/View User
 
 * **DESCRIPTION**: Register user, if the registration is complete is scored in gamefication.  
 * **PATH**: /api/v1/users  
@@ -125,7 +140,7 @@ ReturnUser
      * **409**: *User already exists*  
      * **503**: *Couldn’t complete the request*
 
-**RF2**: Modify User
+### RF2: Modify User
 
 * **DESCRIPTION**: *Modifies any field in a user's registry*  
 * **PATH**: /api/v1/users/\<id\>  
@@ -158,7 +173,7 @@ ReturnUser
      * **204**: *User removed*  
      * **404**: *The object you are looking for was not found*
 
-**RF3**: Register/View Books
+### RF3: Register/View Books
 
 * **PATH**: /api/v1/books  
 * **GET**:  
@@ -193,7 +208,7 @@ Book
      * **409**: *Book already exists*  
      * **500**: *Unexpected error*
 
-**RF4**: Update/read books
+### RF4: Update/read books
 
 * **PATH**: api/v1/books/\<id\>  
 * **GET**:  
@@ -223,7 +238,7 @@ Book
      * **204**: *Book deleted*  
      * **500**: *Unexpected error*
 
-**RF5**: Create/read organizations
+### RF5: Create/read organizations
 
 * **DESCRIPTION**: Organizations register (managers: must be sent between [] example: [1,2,3])  
 * **PATH**: /api/v1/organizations  
@@ -251,7 +266,7 @@ Organization
 Organization  
 }
 
-**RF6**: Update/read organization
+### RF6: Update/read organization
 
 * **DESCRIPTION**: Modifies any information, deletes and views an organization, if managers are modified the new list received will overwrite the previous one  
 * **PATH**: api/v1/organizations/\<id\>  
@@ -283,7 +298,7 @@ Organization
     * **RESPONSES**:  
      * **204**: *Organization removed*
 
-**RF7**: Verify book’s availability
+### RF7: Verify book’s availability
 
 * **DESCRIPTION**: Return the status (available/unavailable) of the book with the given \<id\>  
 * **PATH**: /api/v1/books/availability/\<id\>  
@@ -297,7 +312,7 @@ Organization
      * **404**: *Book not found*  
      * **500**: *Unexpected error*
 
-**RF8**: Request a book loan
+### RF8: Request a book loan
 
 * **DESCRIPTION**: Receives a book_id, a user_id and for being a request the loan_status can be omitted being defined by default with 'request'  
 * **PATH**: /api/v1/books/borrow  
@@ -312,7 +327,7 @@ Organization
      * **201**: *Successful registration and send an email to the user of the book*  
      * **500**: *Unexpected error or request already made*
 
-**RF9**: Respond to a request
+### RF9: Respond to a request
 
 * **DESCRIPTION**: Responds to a request and sends an email to the requestor with the response, the return date does not fall on weekends if it occurs is postponed to the next Monday  
 * **PATH**: /api/v1/books/borrow/\<id\>  
@@ -347,7 +362,7 @@ Organization
      * **409**: *Request already answered*  
      * **500**: *Unexpected error*
 
-**RF10**: Book’s return
+### RF10: Book’s return
 
 * **PATH**: /api/v1/books/return  
 * **POST**:  
@@ -377,7 +392,7 @@ Organization
 }  
      * **500**: *Unexpected error*
 
-**RF11**: Request change of return date
+### RF11: Request change of return date
 
 * **PATH**: /api/v1/books/delay  
 * **POST**:  
@@ -391,7 +406,7 @@ Organization
      * **204**: *Request created*  
      * **500**: *Unexpected error*
 
-**RF12**: Respond to change of return date
+### RF12: Respond to change of return date
 
 * **PATH**: /api/v1/books/delay/\<id\>  
 * **POST**:  
@@ -413,7 +428,7 @@ Organization
 "status": STRING  
 }
 
-**RF13**: Create user’s feedbacks
+### RF13: Create user’s feedbacks
 
 * **PATH**: /api/v1/feedbacks  
 * **POST**:  
@@ -427,7 +442,7 @@ Feedback
      * **400**: *Bad request*  
      * **500**: *Unexpected error*
 
-**RF14**: Read/Delete user’s feedbacks
+### RF14: Read/Delete user’s feedbacks
 
 * **PATH**: /api/v1/feedbacks/\<id\>  
 * **GET**:  
@@ -441,7 +456,7 @@ Feedback
      * **204**: *Delete feedback with id = \<id\>*  
      * **404**: *Feedback not found*
 
-**RF15**: Create/read user’s wishlist
+### RF15: Create/read user’s wishlist
 
 * **DESCRIPTION**: Read the user’s wishlist or add a new book into it  
 * **PATH**: /api/v1/wish  

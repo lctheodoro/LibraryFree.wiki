@@ -47,7 +47,7 @@ Para instalar e executar, siga os seguintes passos:
         $ python3 run.py db migrate
         ```  
         ```
-        $ python3 run.py db upgrade
+        $ python3 run.py db upgrade  
         ```
         ```
         $ python3 run.py admin emaildoadmin@obrigatorio.com
@@ -55,7 +55,7 @@ Para instalar e executar, siga os seguintes passos:
 
 11. Execute o programa   
         ```
-        $ python3 run.py notify   # abra outro terminal e use esse comando
+        $ python3 run.py notify   # abra outro terminal e use esse comando  
         ```
         ```
         $ python3 run.py runserver

@@ -48,18 +48,18 @@ Para instalar e executar, siga os seguintes passos:
         ```  
         ```
         $ python3 run.py db upgrade  
-        ```
+        ```  
         ```
         $ python3 run.py admin emaildoadmin@obrigatorio.com
-        ```
+        ```  
 
 11. Execute o programa   
         ```
         $ python3 run.py notify   # abra outro terminal e use esse comando  
-        ```
+        ```  
         ```
         $ python3 run.py runserver
-        ```
+        ```  
 
 12. Para parar a execução, basta pressionar CTRL+C
 13. Para sair do *virtualenv*  

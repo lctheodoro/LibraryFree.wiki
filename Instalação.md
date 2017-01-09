@@ -20,9 +20,9 @@ Para instalar e executar, siga os seguintes passos:
         ```
         $ . flask/bin/activate
         ```
-6. Caso já não tenha, instale o PostgreSQL   
+6. Caso já não tenha, instale o PostgreSQL e o pacote python3-dev  
         ```
-        $ sudo apt install postgresql postgresql-contrib
+        $ sudo apt install postgresql postgresql-contrib python3-dev
         ```
 7. Crie o banco de dados *libraryfree* no seu PostgreSQL local   
         ```
@@ -55,14 +55,14 @@ Para instalar e executar, siga os seguintes passos:
 
 11. Execute o programa   
         ```
-        $ python3 run.py notify   # abra outro terminal e use esse comando  
-        ```  
-        ```
         $ python3 run.py runserver
         ```  
-
-12. Para parar a execução, basta pressionar CTRL+C
-13. Para sair do *virtualenv*  
+12. Execute o servidor de notificações em outro terminal  
+        ```
+        $ python3 run.py notify
+        ```  
+13. Para parar a execução, basta pressionar CTRL+C  
+14. Para sair do *virtualenv*  
         ```
         $ deactivate
         ```

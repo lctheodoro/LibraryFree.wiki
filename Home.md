@@ -16,4 +16,5 @@ Aplicação web e mobile voltada para controle, doação e empréstimo de livros
 
 [Instalação](https://github.com/lctheodoro/LibraryFree/wiki/Instalação)   
 [Contribuindo](https://github.com/lctheodoro/LibraryFree/wiki/Contribuindo)  
+[Testando](https://github.com/lctheodoro/LibraryFree/wiki/Testando)  
 [Documentação API](https://github.com/lctheodoro/LibraryFree/wiki/Documentação-API)

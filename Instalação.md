@@ -10,7 +10,7 @@ Para instalar e executar, siga os seguintes passos:
         ```
 3. Instale o virtualenv  
         ```
-        $ pip install virtualenv
+        $ sudo pip install virtualenv
         ```
 4. Crie um novo virtualenv  
         ```
@@ -22,24 +22,32 @@ Para instalar e executar, siga os seguintes passos:
         ```
 6. Caso já não tenha, instale o PostgreSQL e o pacote python3-dev  
         ```
-        $ sudo apt install postgresql postgresql-contrib python3-dev
+        $ sudo apt install postgresql postgresql-contrib postgresql-server-dev-9.5 python3-dev
         ```
-7. Crie o banco de dados *libraryfree* no seu PostgreSQL local   
+7. Crie um usuário no PostgreSQL com o seu nome de usuário  
         ```
-        $ sudo -u postgres createdb libraryfree
+        $ sudo -i -u postgres
+        ```   
         ```
-8. Instale as dependências  
+        # createuser <usuario>
+        ```  
+        Para sair utilize ``` exit ``` ou pressione Ctrl+D
+8. Crie o banco de dados *libraryfree* no seu PostgreSQL local   
+        ```
+        $ sudo -u <usuario> createdb libraryfree
+        ```
+9. Instale as dependências  
         ```
         $ flask/bin/pip3 install -r requirements.txt
         ```
-9. Aplique as variáveis de ambiente  
+10. Aplique as variáveis de ambiente  
         ```
         $ export APP_SETTINGS=config.DevelopmentConfig  
         ```    
         ```
         $ export LIBRARYFREE_DB_URI="postgres:///libraryfree"  
         ```
-10. Realizar as *migrations* do banco de dados  
+11. Realizar as *migrations* do banco de dados  
         ```
         $ python3 run.py db init
         ```  
@@ -52,19 +60,18 @@ Para instalar e executar, siga os seguintes passos:
         ```
         $ python3 run.py admin emaildoadmin@obrigatorio.com
         ```  
-
-11. Execute o programa   
+12. Execute o programa   
         ```
         $ python3 run.py runserver
         ```  
-12. Execute o servidor de notificações em outro terminal  
+13. Execute o servidor de notificações em outro terminal  
         ```
         $ python3 run.py notify
         ```  
-13. Para parar a execução, basta pressionar CTRL+C  
-14. Para sair do *virtualenv*  
+14. Para parar a execução, basta pressionar CTRL+C  
+15. Para sair do *virtualenv*  
         ```
         $ deactivate
         ```
 
-Certifique-se de sempre realizar o passo 9 novamente em execuções futuras.
+Certifique-se de sempre realizar os passos 5 e 9 novamente em execuções futuras.

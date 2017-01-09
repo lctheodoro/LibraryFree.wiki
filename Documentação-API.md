@@ -55,7 +55,9 @@
 "edition": INTEGER,  
 "year": INTEGER,  
 "language": STRING,  
-"genre": STRING  
+"genre": STRING,  
+"user_id": INTEGER,  
+"organization_id": INTEGER  
 }
 
 **UserBooks**:  
@@ -321,7 +323,6 @@ Organization
 **PARAMETERS**:  
 {  
 "book_id": STRING, *required*  
-"user_id": STRING, *required*  
 }  
     * **RESPONSES**:  
      * **201**: *Successful registration and send an email to the user of the book*  

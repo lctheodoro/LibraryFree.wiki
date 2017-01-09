@@ -19,4 +19,4 @@ O comando ```curl``` pode ser utilizado para enviar requisições HTTP para uma 
 O [Postman](https://chrome.google.com/webstore/detail/postman/fhbjgbiflinjbdggehcddcbncdddomop?hl=pt-BR) é um *Web App* do Chrome que facilita o envio de requisições HTTP para testar APIs.  
  
 Os arquivos [(1)](https://gist.github.com/lucascb/77d0d7d50a947f1fefbf92379b69de25) e [(2)](https://gist.github.com/lucascb/b9d73fa355295a628e8d7bf63c0c4c64) contém várias requisições e configurações prontas para a API do Libraryfree. 
-Para utilizá-los faça a importação dos arquivos em seu Postman local, altere o ambiente para ```libraryfree```, escolha a requisição a ser enviada e em seguida pressione **Send**.
+Para utilizá-los faça a importação dos arquivos em seu Postman local, altere o ambiente para ```Libraryfree```, escolha a requisição a ser enviada e em seguida pressione **Send**.

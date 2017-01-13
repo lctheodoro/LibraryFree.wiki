@@ -22,8 +22,11 @@ Para instalar e executar, siga os seguintes passos:
         ```
 6. Caso já não tenha, instale o PostgreSQL e o pacote python3-dev  
         ```
-        $ sudo apt install postgresql postgresql-contrib postgresql-server-dev-9.5 python3-dev
+        $ sudo apt install postgresql postgresql-contrib postgresql-server-dev-9.5 
+        ```  
         ```
+        $ sudo apt install python3-dev
+        ```  
 7. Crie um usuário no PostgreSQL com o seu nome de usuário  
         ```
         $ sudo -i -u postgres

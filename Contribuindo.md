@@ -5,6 +5,7 @@ Para compreender a forma como essa API funciona e começar a contribuir com o de
         1.2 [Vídeo aulas - Fundamentos da Programação com Python](https://br.udacity.com/course/programming-foundations-with-python--ud036/)  
         1.3 [Artigo - Guia para Iniciantes](https://ericstk.wordpress.com/2013/01/02/python-guia-para-iniciantes-a-programacao/)  
         1.4 [Video aulas - Python] (https://www.youtube.com/playlist?list=PLfCKf0-awunOu2WyLe2pSD2fXUo795xRe)  
+        1.5 [Codecademy - Aprenda interativamente](https://www.codecademy.com/learn/python)
 2. Se você ainda não conhece Flask:  
         2.1 [Vídeo aulas - Flask por Julia Rizza](https://drive.google.com/drive/folders/0B2z6DzJRIzgOTHRTTnF5RHpfeDQ?usp=sharing)  
         2.2 [Vídeo aulas - Full-Stack Foundations](https://br.udacity.com/course/full-stack-foundations--ud088/)  

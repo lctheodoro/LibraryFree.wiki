@@ -61,7 +61,7 @@ Para instalar e executar, siga os seguintes passos:
         $ python3 run.py db upgrade  
         ```  
         ```
-        $ python3 run.py admin emaildoadmin@obrigatorio.com
+        $ python3 run.py admin  
         ```  
 12. Execute o programa   
         ```

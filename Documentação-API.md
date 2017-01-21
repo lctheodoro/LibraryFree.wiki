@@ -43,28 +43,30 @@
 {  
 "name": STRING, *required*  
 "description": STRING,  
+"email" STRING,
 "managers": LIST(**User**) *list of ID’s to receive*  
 }
 
 **Book**:  
 {  
 "title": STRING, *required*  
+"subtitle: STRING,  
+"isbn10": STRING,  
+"isbn13": STRING,  
+"avatarBase64": STRING,  
+"avatarUrl": STRING,  
 "synopsis": STRING,  
-"author": STRING, *required*  
 "publisher": STRING, *required*  
+"publisherDate": STRING,  
+"description": STRING,
+"authors": LIST(**STRING**),  
+"categories": LIST(**STRING**),  
 "edition": INTEGER,  
 "year": INTEGER,  
-"language": STRING,  
-"genre": STRING,  
+"language": STRING,   
 "user_id": INTEGER,  
 "organization_id": INTEGER  
 }
-
-**UserBooks**:  
-{  
-"owner": **User**,  
-"books": LIST(**Book**) *list of all books owned by the user*  
-}
 
 **Feedback**:  
 {  
@@ -80,7 +82,8 @@
 **Wish**:  
 {  
 "id": INTEGER,  
-"isbn": STRING,  
+"isbn10": STRING,  
+"isbn13": STRING,  
 "title": STRING  
 }
 
@@ -117,13 +120,6 @@ All responses *MUST* follow the same pattern:
 
 * **DESCRIPTION**: Register user, if the registration is complete is scored in gamefication.  
 * **PATH**: /api/v1/users  
-* **GET**:  
-    * **RESPONSES**:
-     * **200**: *Return users*  
-**PARAMETERS**:  
-{  
-ReturnUser  
-}  
 * **POST**:  
 **PARAMETERS**:  
 {  
@@ -135,10 +131,14 @@ ReturnUser
 }  
     * **RESPONSES**:  
      * **201**: *User registered successfully*  
+     * **409**: *User already exists*  
+     * **503**: *Could'nt complete the request*  
+
 **PARAMETERS**:  
 {  
 ReturnUser  
 }  
+     * **201**: *User registered successfully*  
      * **409**: *User already exists*  
      * **503**: *Couldn’t complete the request*
 
@@ -167,12 +167,14 @@ ModifyUser
 {  
 ReturnUser  
 }  
+     * **401**: *You are not authorized to access this area*  
      * **404**: *The object you are looking for was not found*  
      * **500**: *Unexpected error*  
 * **DELETE**:  
     * **Authentication Required**
     * **RESPONSES**:  
      * **204**: *User removed*  
+     * **401**: *You are not authorized to access this area*  
      * **404**: *The object you are looking for was not found*
 
 ### RF3: Register/View Books

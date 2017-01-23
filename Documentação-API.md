@@ -120,6 +120,11 @@ All responses *MUST* follow the same pattern:
 
 * **DESCRIPTION**: Register user, if the registration is complete is scored in gamefication.  
 * **PATH**: /api/v1/users  
+* **GET**:  
+    * **Authetication Required**  
+    * **RESPONSES**:
+     * **200**: *Returns all users*
+     * **401**: *You are not authorized to access this area*
 * **POST**:  
 **PARAMETERS**:  
 {  
@@ -183,11 +188,19 @@ ReturnUser
 * **GET**:  
 **PARAMETERS**:  
 {  
-"title": STRING,  
-"isbn": STRING,  
-"author": STRING,  
-"publisher": STRING,  
-"genre": STRING  
+'title': STRING,  
+'subtitle': STRING,  
+'isbn10': STRING,  
+'isbn13': STRING,  
+'authors': LIST(**STRING**),  
+'publisher': STRING,  
+'publisherDate': STRING,  
+'categories': LIST(**STRING**),  
+'edition': INTEGER,  
+'year': INTEGER,  
+'language': STRING,  
+'user_id': INTEGER,  
+'organization_id': INTEGER,  
 }  
     * **RESPONSES**:  
      * **200**: *All the books on the platform were returned or all those that meet the parameters passed to the search*  
@@ -200,7 +213,23 @@ Book
     * **Authentication Required**  
 **PARAMETERS**:  
 {  
-Book  
+'title': STRING,  
+'subtitle': STRING,  
+'isbn10': STRING,  
+'isbn13': STRING,  
+'avatarBase64': STRING,  
+'avatarUrl': STRING,  
+'synopsis': STRING,  
+'publisher': STRING,  
+'publisherDate': STRING,  
+'description': STRING,  
+'authors': LIST(**STRING**),  
+'categories': LIST(**STRING**),  
+'edition': INTEGER,  
+'year': INTEGER,  
+'language': STRING,  
+'user_id': INTEGER,  
+'organization_id': INTEGER,  
 }  
     * **RESPONSES**:  
      * **200**: *Book created successfully*  
@@ -218,6 +247,7 @@ Book
 * **GET**:  
     * **RESPONSES**:  
      * **200**: *Return the specified book with id = \<id\> or null*  
+     * **404**: *The object you are looking for was not found*  
 **PARAMETERS**:  
 {  
 Book  
@@ -227,10 +257,28 @@ Book
     * **Authentication required**  
 **PARAMETERS**:  
 {  
-Book  
+
+'title': STRING,  
+'subtitle': STRING,  
+'isbn10': STRING,  
+'isbn13': STRING,  
+'avatarBase64': STRING,  
+'avatarUrl': STRING,  
+'synopsis': STRING,  
+'publisher': STRING,  
+'publisherDate': STRING,  
+'description': STRING,  
+'authors': LIST(**STRING**),  
+'categories': LIST(**STRING**),  
+'edition': INTEGER,  
+'year': INTEGER,  
+'language': STRING,  
+'user_id': INTEGER,  
+'organization_id': INTEGER,  
 }  
     * **RESPONSES**:  
      * **200**: *Book updated successfully*  
+     * **404**: *The object you are looking for was not found*  
 **PARAMETERS**:  
 {  
 Book  
@@ -240,7 +288,8 @@ Book
     * **Authentication required**  
     * **RESPONSES**:  
      * **204**: *Book deleted*  
-     * **500**: *Unexpected error*
+     * **404**: *The object you are looking for was not found*  
+     * **500**: *Unexpected error*  
 
 ### RF5: Create/read organizations
 
@@ -278,6 +327,8 @@ Organization
     * **Authentication required**  
     * **RESPONSES**:  
      * **200**: *Returns the organization with id = \<id\> ou null*  
+     * **404**: *The object you are looking for was not found*  
+     * **500**: *Unexpected error*  
 **PARAMETERS**:  
 {  
 Organization  
@@ -296,11 +347,14 @@ Organization
 {  
 Organization  
 }  
+     * **404**: *The object you are looking for was not found*  
      * **500**: *Unexpected error*  
 * **DELETE**:  
     * **Authentication required**  
     * **RESPONSES**:  
      * **204**: *Organization removed*
+     * **404**: *The object you are looking for was not found*  
+     * **500**: *Unexpected error*  
 
 ### RF7: Verify book’s availability
 
@@ -324,10 +378,12 @@ Organization
     * **Authentication required**  
 **PARAMETERS**:  
 {  
-"book_id": STRING, *required*  
+"book_id": INTEGER, *required*  
 }  
     * **RESPONSES**:  
      * **201**: *Successful registration and send an email to the user of the book*  
+     * **401**: *You are not authorized to access this area*  
+     * **404**: *The object you are looking for was not found*  
      * **500**: *Unexpected error or request already made*
 
 ### RF9: Respond to a request
@@ -338,9 +394,6 @@ Organization
     * **Authentication required**  
     * **RESPONSES**:  
      * **200**: *Returns the request data of id = \<id\>*  
-     * **400**: *Bad request*  
-     * **401**: *You are not authorized to access this area*  
-     * **500**: *Unexpected error*  
 **PARAMETERS**:  
 *If it was already accepted*  
 {  
@@ -354,6 +407,9 @@ Organization
 "id": INTEGER,  
 "loan_status": STRING  
 }  
+     * **401**: *You are not authorized to access this area*  
+     * **404**: *The object you are looking for was not found*  
+     * **500**: *Unexpected error*  
 * **PUT**:  
     * **Authentication required**  
 **PARAMETERS**:  
@@ -362,6 +418,7 @@ Organization
 }  
     * **RESPONSES**:  
      * **201**: *Updates the record with the owner's response, updates dates and sends an email to the requesting user*  
+     * **404**: *The object you are looking for was not found*  
      * **409**: *Request already answered*  
      * **500**: *Unexpected error*
 
@@ -372,18 +429,18 @@ Organization
     * **Authentication required**  
 **PARAMETERS**:  
 {  
-"book_id": INTEGER,  
-"owner_id": INTEGER,  
-"user_id": INTEGER,  
-"confirmed_by": choice {"User", "Owner"}  
+'loan_id': INTEGER,  
 }  
     * **RESPONSES**:  
-     * **204**: *Return created*  
+     * **201**: *Return created*  
+     * **400**: *Bad Request*  
+     * **404**: *The object you are looking for was not found*  
      * **500**: *Unexpected error*  
 * **GET**:  
     * **Authentication required**  
     * **RESPONSES**:  
      * **200**: *Return book’s return information*  
+     * **401**: *You are not authorized to access this area*  
 **PARAMETERS**:  
 {  
 "book": **Book**,  
@@ -398,36 +455,60 @@ Organization
 ### RF11: Request change of return date
 
 * **PATH**: /api/v1/books/delay  
-* **POST**:  
-    * **Authentication required**  
-**PARAMETERS**:  
+* **GET**:  
+    * **Authentication Required**  
+**PARAMETERS**:
 {  
-"transaction_id": INTEGER, *loan’s ID*  
-"delayed_date": DATE  
+"loan_id": INTEGER,
 }  
     * **RESPONSES**:  
-     * **204**: *Request created*  
-     * **500**: *Unexpected error*
+     * **201**: *Request created*  
+     * **401**: *You are not authorized to access this area*  
+     * **404**: *The object you are looking for was not found*  
+     * **500**: *Unexpected error*  
 
-### RF12: Respond to change of return date
-
-* **PATH**: /api/v1/books/delay/\<id\>  
 * **POST**:  
     * **Authentication required**  
 **PARAMETERS**:  
 {  
+"loan_id": INTEGER, *loan’s ID*  
 "status": STRING  
 }  
     * **RESPONSES**:  
-     * **201**: *Record the response to the request and send an email to the requester*  
-     * **404**: *Delay not found*  
+     * **201**: *Request created*  
+     * **400**: *Bad Request*  
+     * **401**: *You are not authorized to access this area*  
+     * **404**: *The object you are looking for was not found*  
+     * **409**: *Request already answered*  
+     * **500**: *Unexpected error*  
+
+### RF12: Respond to change of return date
+
+* **PATH**: /api/v1/books/delay  
+* **POST**:  
+    * **Authentication required**  
+**PARAMETERS**:  
+{  
+"loan_id": INTEGER,  
+"status": STRING,  
+}  
+    * **RESPONSES**:  
+     * **201**: *Request created*  
+     * **400**: *Bad Request*  
+     * **401**: *You are not authorized to access this area*  
+     * **404**: *The object you are looking for was not found*  
+     * **409**: *Request already answered*  
+     * **500**: *Unexpected error*  
 * **GET**:  
     * **Authentication required**  
     * **RESPONSES**:  
-     * **200**: *Return the requested info*  
+     * **201**: *Request created*  
+     * **401**: *You are not authorized to access this area*  
+     * **404**: *The object you are looking for was not found*  
+     * **500**: *Unexpected error*  
 **PARAMETERS**:  
 {  
-"transaction_id": INTEGER,  
+"loan_id": INTEGER,  
 "status": STRING  
 }
 
@@ -438,11 +519,18 @@ Organization
     * **Authentication required**  
 **PARAMETERS**:  
 {  
-Feedback  
+'transaction_id': INTEGER,  
+'user_evaluation': INTEGER,  
+'time_evaluation': INTEGER,  
+'book_evaluation': INTEGER,  
+'interaction_evaluation': INTEGER,  
+'comments': STRING  
 }  
     * **RESPONSES**:  
-     * **204**: *Stores user feedback*  
-     * **400**: *Bad request*  
+     * **200**: *Stores user feedback*  
+     * **400**: *Organizations cannot be evaluated*  
+     * **401**: *You are not authorized to access this area*  
+     * **404**: *The object you are looking for was not found*  
      * **500**: *Unexpected error*
 
 ### RF14: Read/Delete user’s feedbacks
@@ -452,12 +540,14 @@ Feedback
     * **Authentication required**  
     * **RESPONSES**:  
      * **200**: *Return feedback with id = \<id\>*  
-     * **404**: *Feedback not found*  
+     * **404**: *The object you are looking for was not found*  
+     * **500**: *Unexpected Error*
 * **DELETE**:  
     * **Authentication required**  
     * **RESPONSES**:  
      * **204**: *Delete feedback with id = \<id\>*  
-     * **404**: *Feedback not found*
+     * **404**: *Feedback not found*  
+     * **500**: *Unexpected Error*  
 
 ### RF15: Create/read user’s wishlist
 
@@ -467,6 +557,7 @@ Feedback
     * **Authentication required**  
 **PARAMETERS**:  
 {  
+"title": STRING,  
 "user_id": INTEGER *required*  
 }  
     * **RESPONSES**:  

@@ -65,7 +65,7 @@
 "year": INTEGER,  
 "language": STRING,   
 "user_id": INTEGER,  
-"organization_id": INTEGER  
+"organization_id": INTEGER,  
 }
 
 **Feedback**:  
@@ -201,6 +201,7 @@ ReturnUser
 'language': STRING,  
 'user_id': INTEGER,  
 'organization_id': INTEGER,  
+'loan': STRING,    **Anything written here will make him search for books that are borrowed**  
 }  
     * **RESPONSES**:  
      * **200**: *All the books on the platform were returned or all those that meet the parameters passed to the search*  

@@ -10,7 +10,7 @@ Para compreender a forma como essa API funciona e começar a contribuir com o de
         2.1 [Vídeo aulas - Flask por Julia Rizza](https://drive.google.com/drive/folders/0B2z6DzJRIzgOTHRTTnF5RHpfeDQ?usp=sharing)  
         2.2 [Vídeo aulas - Full-Stack Foundations](https://br.udacity.com/course/full-stack-foundations--ud088/)  
         2.3 [Artigos - Flask Mega-tutorial](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world)  
-        2.4 [Apostila - Flask] (https://drive.google.com/open?id=0Bz5jA0P0I-drM2w3NXNmcjZhYU0)  
+        2.4 [Apostila - Flask](https://drive.google.com/open?id=1_0p0Si8rPlClSKhcNArfjgNr_Jca3t3ZF2V3tl79R5Y)  
 3. Se você ainda não conhece APIs RESTFul:  
         3.1 [Vídeo aulas - REST API Tutorial](http://www.restapitutorial.com/)  
         3.2 [Artigo - Uma rápida introdução ao REST](https://www.infoq.com/br/articles/rest-introduction)  
